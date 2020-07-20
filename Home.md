@@ -74,7 +74,7 @@ bool cmpdiv_0(double a0, double a1, double a2, double a3) {
 }
 ```
 
-the normal clang generates assembly code that includes two division instructions.
+the normal clang generates assembly code that includes a division instruction.
 ```
 cmpdiv_0:                               // @cmpdiv_0
         fdiv    d0, d0, d1
@@ -84,7 +84,7 @@ cmpdiv_0:                               // @cmpdiv_0
         ret
 ```
 
-MathPeephole can completely eliminate division instructions in cases like this.
+MathPeephole can completely eliminate the division instruction in cases like this.
 ```
 cmpdiv_0:                               // @cmpdiv_0
         fsub    d2, d3, d2
@@ -123,7 +123,7 @@ cmpdiv_1:                               // @cmpdiv_1
         ret
 ```
 
-Division is completely eliminated by MathPeephole.
+There is no division instruction in the code generated with MathPeephole.
 ```
 cmpdiv_1:                               // @cmpdiv_1
         fmul    d2, d5, d2
