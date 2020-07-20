@@ -166,23 +166,30 @@ cmpsqrt_1:                             // @cmpsqrt_1
 
 And this is the code generated with MathPeephole. Sqrt is eliminated.
 ```
-cmpsqrt_1:                             // @cmpsqrt_1
-        fmul    d3, d4, d3
-        mov     x8, #-9223372036854775808
+cmpsqrt_1:
+        fmov    x8, d1
+        fnmsub  d0, d4, d3, d0
         fmul    d2, d1, d2
-        fcmp    d0, d3
-        fmov    d4, x8
-        fsub    d0, d3, d0
+        eor     x8, x8, #0x8000000000000000
         fmul    d2, d1, d2
-        cset    w8, gt
-        fcmp    d1, d4
-        fmul    d0, d0, d0
-        cset    w9, le
-        fcmp    d2, d0
-        cset    w10, gt
-        cset    w11, le
-        and     w8, w8, w11
+        fmov    x9, d0
+        and     x10, x8, #0x8000000000000000
+        fmov    x11, d2
+        eor     x9, x9, x10
+        eor     x10, x11, x10
+        fmov    d1, x9
+        fcmp    d1, #0.0
+        fmul    d0, d1, d0
+        fmov    d1, x10
+        asr     x8, x8, #63
+        cset    w9, lt
+        cset    w10, ge
+        fcmp    d1, d0
+        cset    w11, gt
+        cmp     x8, #0                  // =0
+        and     w8, w10, w11
+        cset    w10, eq
         and     w9, w9, w10
-        orr     w0, w9, w8
+        orr     w0, w8, w9
         ret
 ```
