@@ -193,3 +193,39 @@ cmpsqrt_1:
         orr     w0, w8, w9
         ret
 ```
+
+Below is another example including comparison of sqrt.
+```
+bool complex_0(double a0, double a1, double a2, double a3, double a4, double a5) {
+  return  a0 / sqrt(a1) + a2 < a3;
+}
+```
+
+And this is the code generated with MathPeephole. Both division and sqrt are eliminated.
+```
+complex_0:                              // @complex_0
+        fsub    d2, d3, d2
+        fmul    d1, d2, d1
+        fmov    x9, d2
+        fmov    x8, d0
+        fmul    d1, d2, d1
+        and     x10, x9, #0x8000000000000000
+        eor     x8, x8, x10
+        fmov    x11, d1
+        eor     x10, x11, x10
+        fmov    d1, x8
+        fcmp    d1, #0.0
+        fmul    d0, d1, d0
+        fmov    d1, x10
+        asr     x9, x9, #63
+        cset    w8, lt
+        cset    w10, ge
+        fcmp    d1, d0
+        cset    w11, gt
+        cmp     x9, #0                  // =0
+        and     w9, w10, w11
+        cset    w10, eq
+        and     w8, w8, w10
+        orr     w0, w9, w8
+        ret
+```
