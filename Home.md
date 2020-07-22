@@ -229,3 +229,39 @@ complex_0:                              // @complex_0
         orr     w0, w9, w8
         ret
 ```
+
+Vectorized C source code can also be transformed.
+```
+typedef float float4 __attribute__((ext_vector_type(4)));
+typedef int int4 __attribute__((ext_vector_type(4)));
+
+static __attribute__((always_inline)) float4 sqrtf4(float4 x) {
+  return (float4) { sqrtf(x[0]), sqrtf(x[1]), sqrtf(x[2]), sqrtf(x[3]) };
+}
+
+int4 complexv_1(float4 a0, float4 a1, float4 a2, float4 a3, float4 a4, float4 a5) {
+  return 1.2f * sqrtf4(a0 / (2.3f * a1)) < a2;
+}
+```
+
+```
+complexv_1:                             // @complexv_1
+        mov     w8, #13107
+        movk    w8, #16403, lsl #16
+        dup     v4.4s, w8
+        mov     w8, #20972
+        movk    w8, #16312, lsl #16
+        fmul    v1.4s, v1.4s, v4.4s
+        dup     v4.4s, w8
+        fcmge   v3.4s, v2.4s, #0.0
+        fmul    v2.4s, v2.4s, v2.4s
+        fmul    v0.4s, v0.4s, v4.4s
+        movi    v4.4s, #128, lsl #24
+        and     v4.16b, v1.16b, v4.16b
+        fmul    v1.4s, v1.4s, v2.4s
+        eor     v0.16b, v0.16b, v4.16b
+        eor     v1.16b, v1.16b, v4.16b
+        fcmgt   v0.4s, v1.4s, v0.4s
+        and     v0.16b, v3.16b, v0.16b
+        ret
+```
