@@ -129,18 +129,16 @@ cmpdiv_1:                               // @cmpdiv_1
         fmul    d2, d5, d2
         fmul    d5, d5, d3
         fnmsub  d2, d4, d3, d2
-        fmul    d3, d5, d1
         fmul    d0, d5, d0
-        fmov    x8, d3
+        fmul    d3, d5, d1
         fnmsub  d0, d2, d1, d0
-        mvn     x8, x8
+        fmov    x8, d3
         and     x8, x8, #0x8000000000000000
         fmov    x9, d0
-        eor     x9, x9, x8
+        eor     x8, x9, x8
         fmov    d0, x8
-        fmov    d1, x9
-        fcmp    d1, d0
-        cset    w0, lt
+        fcmp    d0, #0.0
+        cset    w0, gt
         ret
 ```
 
