@@ -7,6 +7,8 @@ clang-10 --Xclang -load -Xclang libMathPeephole.so -O3 -ffast-math -S example.c
 
 # Eliminating FP division instructions by reducing fractions
 
+This rewriting rule substitutes a/b + c/d with (ad + bc) / (bd).
+
 For the following input C code,
 ```
 double reduction_0(double a0, double a1, double a2, double a3) {
@@ -67,6 +69,8 @@ reduction_1:                            // @reduction_1
 
 # Eliminating FP division instructions with comparison
 
+This rewriting rule substitutes x/y + z > a/b + c with (xb - ay) / (yb) + z > c, and a/b + c > d with b < 0 ? (a - b * (d - c) < 0) : (-(a - b * (d - c)) < 0).
+
 For the following input C code,
 ```
 bool cmpdiv_0(double a0, double a1, double a2, double a3) {
@@ -101,8 +105,6 @@ cmpdiv_0:                               // @cmpdiv_0
         cset    w0, lt
         ret
 ```
-The exact transform performed here is : a / b + c < d   ->   b < 0 ? (-a < -b * (d - c)) : (a < b * (d - c)).
-
 
 Below is another example C code.
 ```
@@ -143,6 +145,8 @@ cmpdiv_1:                               // @cmpdiv_1
 ```
 
 # Eliminating FP sqrt instructions with comparison
+
+This rewriting rule substitutes w sqrt(x) + y > z with w >= 0 ? ((z < y) | (wwx > (z-y)(z-y))) : ((z <= y) & (wwx < (z-y)(z-y))). Although the resulting code is substantially longer than the original code, we are seeing the resulting code to be more efficient in many cases.
 
 Below is an example including comparison of sqrt.
 ```
