@@ -233,28 +233,51 @@ static __attribute__((always_inline)) float4 sqrtf4(float4 x) {
 }
 
 int4 complexv_1(float4 a0, float4 a1, float4 a2, float4 a3, float4 a4, float4 a5) {
-  return 1.2f * sqrtf4(a0 / (2.3f * a1)) < a2;
+  return a0 / a1 + sqrtf4(a2 + 1.1f) < a3 / (a4 + 1.2f) + (a5 + 1.3f) / a0;
 }
 ```
 
 ```
 complexv_1:                             // @complexv_1
-        mov     w8, #13107
-        movk    w8, #16403, lsl #16
-        dup     v4.4s, w8
-        mov     w8, #20972
-        movk    w8, #16312, lsl #16
-        fmul    v1.4s, v1.4s, v4.4s
-        dup     v4.4s, w8
-        fcmge   v3.4s, v2.4s, #0.0
-        fmul    v2.4s, v2.4s, v2.4s
-        fmul    v0.4s, v0.4s, v4.4s
-        movi    v4.4s, #128, lsl #24
-        and     v4.16b, v1.16b, v4.16b
-        fmul    v1.4s, v1.4s, v2.4s
-        eor     v0.16b, v0.16b, v4.16b
-        eor     v1.16b, v1.16b, v4.16b
+        mov     w8, #52429
+        movk    w8, #16268, lsl #16
+        dup     v6.4s, w8
+        mov     w8, #39322
+        movk    w8, #16281, lsl #16
+        dup     v7.4s, w8
+        mov     w8, #26214
+        movk    w8, #16294, lsl #16
+        fadd    v4.4s, v4.4s, v7.4s
+        dup     v7.4s, w8
+        fadd    v2.4s, v2.4s, v6.4s
+        fmul    v6.4s, v0.4s, v1.4s
+        fadd    v5.4s, v5.4s, v7.4s
+        movi    v7.4s, #128, lsl #24
+        fmul    v1.4s, v5.4s, v1.4s
+        fmul    v3.4s, v6.4s, v3.4s
+        fmul    v6.4s, v6.4s, v4.4s
+        fmov    v5.4s, #1.00000000
+        fmls    v1.4s, v0.4s, v0.4s
+        and     v0.16b, v6.16b, v7.16b
+        fmla    v3.4s, v1.4s, v4.4s
+        orr     v0.16b, v0.16b, v5.16b
+        fmul    v1.4s, v3.4s, v0.4s
+        fmul    v0.4s, v6.4s, v0.4s
+        and     v3.16b, v0.16b, v7.16b
+        fmul    v2.4s, v0.4s, v2.4s
+        orr     v3.16b, v3.16b, v5.16b
+        fmul    v5.4s, v1.4s, v3.4s
+        fmul    v2.4s, v2.4s, v3.4s
+        ushr    v4.4s, v0.4s, #31
+        fmul    v1.4s, v5.4s, v1.4s
+        fmul    v0.4s, v0.4s, v2.4s
+        fcmlt   v3.4s, v5.4s, #0.0
+        fcmge   v6.4s, v5.4s, #0.0
         fcmgt   v0.4s, v1.4s, v0.4s
-        and     v0.16b, v3.16b, v0.16b
+        and     v0.16b, v6.16b, v0.16b
+        and     v1.16b, v3.16b, v4.16b
+        orr     v0.16b, v0.16b, v1.16b
+        shl     v0.4s, v0.4s, #31
+        sshr    v0.4s, v0.4s, #31
         ret
 ```
