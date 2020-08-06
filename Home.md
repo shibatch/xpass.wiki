@@ -254,28 +254,25 @@ complexv_1:                             // @complexv_1
         fadd    v5.4s, v5.4s, v7.4s
         movi    v7.4s, #128, lsl #24
         fmul    v1.4s, v5.4s, v1.4s
+        fmul    v5.4s, v6.4s, v4.4s
         fmul    v3.4s, v6.4s, v3.4s
-        fmul    v6.4s, v6.4s, v4.4s
-        fmov    v5.4s, #1.00000000
         fmls    v1.4s, v0.4s, v0.4s
-        and     v0.16b, v6.16b, v7.16b
+        and     v0.16b, v5.16b, v7.16b
         fmla    v3.4s, v1.4s, v4.4s
-        orr     v0.16b, v0.16b, v5.16b
-        fmul    v1.4s, v3.4s, v0.4s
-        fmul    v0.4s, v6.4s, v0.4s
-        and     v3.16b, v0.16b, v7.16b
-        fmul    v2.4s, v0.4s, v2.4s
-        orr     v3.16b, v3.16b, v5.16b
-        fmul    v5.4s, v1.4s, v3.4s
-        fmul    v2.4s, v2.4s, v3.4s
-        ushr    v4.4s, v0.4s, #31
-        fmul    v1.4s, v5.4s, v1.4s
-        fmul    v0.4s, v0.4s, v2.4s
-        fcmlt   v3.4s, v5.4s, #0.0
+        eor     v1.16b, v5.16b, v0.16b
+        eor     v0.16b, v3.16b, v0.16b
+        and     v3.16b, v1.16b, v7.16b
+        fmul    v2.4s, v1.4s, v2.4s
+        ushr    v4.4s, v1.4s, #31
+        eor     v5.16b, v0.16b, v3.16b
+        fmul    v1.4s, v1.4s, v2.4s
+        fmul    v0.4s, v5.4s, v0.4s
+        eor     v1.16b, v1.16b, v3.16b
+        fcmlt   v2.4s, v5.4s, #0.0
         fcmge   v6.4s, v5.4s, #0.0
-        fcmgt   v0.4s, v1.4s, v0.4s
+        fcmgt   v0.4s, v0.4s, v1.4s
         and     v0.16b, v6.16b, v0.16b
-        and     v1.16b, v3.16b, v4.16b
+        and     v1.16b, v2.16b, v4.16b
         orr     v0.16b, v0.16b, v1.16b
         shl     v0.4s, v0.4s, #31
         sshr    v0.4s, v0.4s, #31
