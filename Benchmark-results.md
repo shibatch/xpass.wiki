@@ -1,6 +1,6 @@
 Below are benchmark results on a few processors.
 
-Sqrt, div, combination 1 and 2 corresponds to the following 4 functions. The types of arguments, sqrt function and the return values of functions are changed according to the indicated type. See tester/microbench.cpp for the source code.
+Sqrt, div, combination 1 and 2 corresponds to the following 4 functions. The types of arguments, sqrt function and the return values of functions are changed according to the indicated type. See [tester/microbench.cpp](https://github.com/shibatch/xpass/blob/master/tester/microbench.cpp) for the source code.
 
 ```
 bool func0(double w, double x, double y, double z) { // sqrt
