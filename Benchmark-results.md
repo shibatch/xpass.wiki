@@ -1,6 +1,6 @@
 Below are benchmark results on a few processors.
 
-Sqrt, div, combination 1 and 2 corresponds to the following 4 functions. The types of arguments, sqrt function and the return values of functions are changed according to the indicated type.
+Sqrt, div, combination 1 and 2 corresponds to the following 4 functions. The types of arguments, sqrt function and the return values of functions are changed according to the indicated type. See tester/microbench.cpp for the source code.
 
 ```
 bool func0(double w, double x, double y, double z) { // sqrt
@@ -18,6 +18,12 @@ bool func2(double a, double b, double c, double d) { // combination 1
 bool func3(double a0, double a1, double a2, double a3) { // combination 2
   return sqrt(a3 / sqrt(a2 / sqrt(a1 / sqrt(1.1 / a0)))) < 1.1;
 }
+```
+
+In order to build the microbenchmarking code, the following options are used. Compilation is carried out on the target computer.
+```
+clang-10 -O3 -march=native -ffast-math -S example.c
+clang-10 -Xclang -load -Xclang libMathPeephole.so -O3 -march=native -ffast-math -S example.c
 ```
 
 Latency w/o and throughput w/o are the results without using the transform plugin. Latency w/ and throughput w/ are the results with the plugin. Latency is the latency of executing the function in nano sec, which means that the indicated time period is needed in order for a function to finish calculating the return value. Throughput is the reciprocal throughput of executing each function in nano sec, which means that the function can be executed once per the indicated time period. Note that one execution of a SIMD version of function returns multiple values at a time.
