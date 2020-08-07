@@ -78,3 +78,8 @@ Latency w/o and throughput w/o are the results without using the transform plugi
 | 128-bit float div | 14.053 | 10.1174 | 4.36979 | 3.90735 |
 | 128-bit float combination 1 | 16.9408 | 16.2176 | 11.4209 | 10.6041 |
 | 128-bit float combination 2 | 41.0147 | 14.4252 | 24.6604 | 8.77128 |
+
+
+## Discussion
+
+With `-O3 -march=native -ffast-math` compiler options, the SLP vectorizer is turned on when compiling scalar source codes. This inhibits the transformation by plugin. On x86 architectures, reciprocal approximation instructions are used for single-precision division with `-ffast-math` option. Because of this, single-precision results are not improved so much as double-precision results.
