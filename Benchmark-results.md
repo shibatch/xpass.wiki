@@ -58,6 +58,36 @@ Latency w/o and throughput w/o are the results without using the transform plugi
 | 256-bit float combination 2 | 25.7603 | 10.5975 | 11.5081 | 4.29856 |
 
 
+### Intel Core i5-8400
+
+|  | Latency w/o | Latency w/ | Throughput w/o | Throughput w/ |
+|---|---:|---:|---:|---:|
+| Scalar double sqrt | 9.35074 | 7.25669 | 1.58312 | 2.67251 |
+| Scalar double div | 7.91582 | 6.84624 | 1.43401 | 1.68812 |
+| Scalar double combination 1 | 11.7502 | 11.7375 | 3.80242 | 3.80476 |
+| Scalar double combination 2 | 35.3248 | 9.77682 | 10.0367 | 3.84092 |
+| Scalar float sqrt | 7.06198 | 6.52539 | 1.76011 | 2.26464 |
+| Scalar float div | 6.79559 | 5.94336 | 1.03804 | 1.31543 |
+| Scalar float combination 1 | 8.85461 | 8.85582 | 2.5129 | 2.26377 |
+| Scalar float combination 2 | 23.8257 | 9.34704 | 5.50247 | 3.61116 |
+| 128-bit double sqrt | 8.40507 | 6.99662 | 1.50658 | 2.17565 |
+| 128-bit double div | 8.40342 | 6.99716 | 1.09775 | 1.09824 |
+| 128-bit double combination 1 | 10.3509 | 11.332 | 4.76608 | 3.78285 |
+| 128-bit double combination 2 | 34.9201 | 10.4678 | 10.0329 | 3.10254 |
+| 128-bit float sqrt | 6.90114 | 6.62759 | 0.864312 | 1.77963 |
+| 128-bit float div | 6.90404 | 6.62747 | 0.931815 | 0.781542 |
+| 128-bit float combination 1 | 8.50136 | 10.7235 | 2.65317 | 3.44016 |
+| 128-bit float combination 2 | 21.7581 | 10.3053 | 5.3474 | 2.71268 |
+| 256-bit double sqrt | 8.40573 | 8.70434 | 3.01017 | 3.11185 |
+| 256-bit double div | 7.52615 | 5.82393 | 2.00925 | 1.62319 |
+| 256-bit double combination 1 | 14.1598 | 12.6479 | 9.02753 | 4.69893 |
+| 256-bit double combination 2 | 34.9248 | 12.1868 | 20.0707 | 4.56567 |
+| 256-bit float sqrt | 6.90735 | 8.68041 | 1.58433 | 2.62985 |
+| 256-bit float div | 8.18657 | 5.80263 | 1.30177 | 0.797422 |
+| 256-bit float combination 1 | 8.49525 | 12.6381 | 2.67317 | 4.36738 |
+| 256-bit float combination 2 | 21.776 | 12.193 | 5.42723 | 4.29842 |
+
+
 ### Intel Pentium J5005
 
 |  | Latency w/o | Latency w/ | Throughput w/o | Throughput w/ |
