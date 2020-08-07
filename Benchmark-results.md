@@ -61,7 +61,7 @@ Latency w/o and throughput w/o are the results without using the transform plugi
 ### Intel Core i5-8400
 
 |  | Latency w/o | Latency w/ | Throughput w/o | Throughput w/ |
-|---|---:|---:|---:|---:|
+|---|---|---|---|---|
 | Scalar double sqrt | 9.35074 | 7.25669 | 1.58312 | 2.67251 |
 | Scalar double div | 7.91582 | 6.84624 | 1.43401 | 1.68812 |
 | Scalar double combination 1 | 11.7502 | 11.7375 | 3.80242 | 3.80476 |
