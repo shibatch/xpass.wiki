@@ -113,3 +113,5 @@ Latency w/o and throughput w/o are the results without using the transform plugi
 ## Discussion
 
 With `-O3 -march=native -ffast-math` compiler options, the SLP vectorizer is turned on when compiling scalar source codes. This inhibits the transformation by plugin. On x86 architectures, reciprocal approximation instructions are used for single-precision division with `-ffast-math` option. Because of this, single-precision results are not improved so much as double-precision results.
+
+Ryzen 9 3900X and Core i5-8400 have fully pipelined and vectorized division and sqrt units, while those units are not fully vectorized on Pentium J5005. Division and sqrt are very fast on Core i5-8400, but still the proposed plugin improves the latency pretty much. On other two processors, we see clear improvement of latency by the plugin, while it improves throughput when multiple transformations are possible.
