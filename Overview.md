@@ -23,6 +23,8 @@ D. w sqrt(x) + y > z  ->  w >= 0 ? ((z < y) | (wwx > (z-y)(z-y))) : ((z <= y) & 
 
 Ternary operators in transforms C and D are actually realized by copying sign bit of FP numbers.
 
+See [example transformations](https://github.com/shibatch/xpass/wiki/Example-transformations) to see how the actual transformations are made.
+
 ## Testing
 
 In order to test the correctness of transforms, I tested the plugins by randomly generating C source code like the following, and comparing the return values between non-transformed binaries and transformed binaries.
@@ -35,4 +37,6 @@ bool f4c(double a0, double a1, double2 a, double2 a) {
 asqrt(x) is sqrt(fabs(x)).
 
 ## Benchmark
+
+I evaluated how the transforms affect the performance of the code, on processors with Zen 2, Coffeelake and Goldmont+ microarchitectures.
 
