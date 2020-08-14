@@ -11,6 +11,7 @@ This plugin implements transforms for removing division and sqrt, and replacing 
 The following transforms A and B try to remove division by reduction of fractions.
 
 A. a/b + c/d  ->  (ad + bc) / (bd)
+
 B. x/y + z > a/b + c  ->  (xb - ay) / (yb) + z > c
 
 The following transform C removes division from a combination of division and comparison. 
@@ -27,7 +28,7 @@ See [example transformations](https://github.com/shibatch/xpass/wiki/Example-tra
 
 ## Testing
 
-In order to test the correctness of transforms, I tested the plugins by randomly generating C source code like the following, and comparing the return values between non-transformed binaries and transformed binaries.
+In order to test the correctness of transforms, I tested the plugins by randomly generating C source codes like the following, and comparing the return values between non-transformed binaries and transformed binaries.
 
 ```
 bool f4c(double a0, double a1, double2 a, double2 a) {
@@ -38,5 +39,5 @@ asqrt(x) is sqrt(fabs(x)).
 
 ## Benchmark
 
-I evaluated how the transforms affect the performance of the code, on processors with Zen 2, Coffeelake and Goldmont+ microarchitectures.
+I evaluated how the transforms affect the performance of the code, on processors with Zen 2, Coffeelake and Goldmont+ microarchitectures. The results show improvements in both latency and throughput in most cases on Zen 2 and Goldmont+ processors. See [the results](https://github.com/shibatch/xpass/wiki/Benchmark-results) for the details.
 
