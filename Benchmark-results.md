@@ -26,7 +26,15 @@ clang-10 -O3 -march=native -ffast-math -S example.c
 clang-10 -Xclang -load -Xclang libMathPeephole.so -O3 -march=native -ffast-math -S example.c
 ```
 
-Latency w/o and throughput w/o are the results without using the transform plugin. Latency w/ and throughput w/ are the results with the plugin. Latency is the latency of executing the function in nano sec, which means that the indicated time period is needed in order for a function to finish calculating the return value. Throughput is the reciprocal throughput of executing each function in nano sec, which means that the function can be executed once per the indicated time period. Note that one execution of a SIMD version of function returns multiple values at a time. All the values are better when smaller.
+Latency w/o and throughput w/o are the results without using the transform plugin. Latency w/ and throughput w/ are the results with the plugin.
+
+**Latency** is the latency of executing the function in nano sec, which means that the indicated time period is needed in order for a function to finish calculating the return value.
+
+**Throughput** is the reciprocal throughput of executing each function in nano sec, which means that the function can be executed once per the indicated time period.
+
+One execution of a SIMD version of function returns multiple values at a time.
+
+All the values are better when smaller.
 
 ### AMD Ryzen 9 3900X (on VirtualBox)
 
