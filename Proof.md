@@ -6,6 +6,7 @@ Below is a proof of the following proposition.
 P <-> s*(w*w)*x > s*(z - y)*(z - y)      if s*(z-y) >= 0
 P <-> w >= 0                             if s*(z-y) < 0
 ```
+where `s = w < 0 ? -1 : 1`.
 
 --
 
