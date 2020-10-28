@@ -34,10 +34,10 @@ Latency w/o and throughput w/o are the results without using the transform plugi
 
 One execution of a SIMD version of function returns multiple values at a time.
 
-**All the values are better when smaller.**
-
 
 ### AMD Ryzen 9 3900X (on VirtualBox)
+
+**Smaller values are better.**
 
 |  | Latency w/o | Latency w/ | Throughput w/o | Throughput w/ |
 |---|---:|---:|---:|---:|
