@@ -24,7 +24,7 @@ D. w sqrt(x) + y > z  ->  w >= 0 ? ((z < y) | (wwx > (z-y)(z-y))) : ((z <= y) & 
 
 Ternary operators in transforms C and D are actually realized by copying sign bit of FP numbers.
 
-See [example transformations](https://github.com/shibatch/xpass/wiki/Example-transformations) to see how the actual transformations are made.
+See [example transforms](https://github.com/shibatch/xpass/wiki/Example-transforms) to see how the actual transformations are made.
 
 ## Testing
 
